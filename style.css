@@ -125,3 +125,143 @@ footer {
 .wa-logo {
   filter: drop-shadow(0 3px 5px rgba(0,0,0,0.3));
 }
+
+/* ============================================================
+   Media Queries – Mobile Responsiveness for index.html
+   Breakpoints:
+     ≤ 600px  → small phones
+     ≤ 768px  → large phones / small tablets
+   ============================================================ */
+
+/* ---------- Large phones / small tablets (≤ 768px) ---------- */
+@media (max-width: 768px) {
+
+  /* Header: shrink the hero image height and text */
+  header {
+    height: auto;
+    padding: 24px 16px;
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+
+  header p {
+    font-size: 18px;
+  }
+
+  /* Nav: allow links to wrap so they don't overflow */
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 8px;
+  }
+
+  nav a {
+    margin: 0 8px;
+    font-size: 14px;
+  }
+
+  /* Hero section: reduce padding */
+  .hero {
+    padding: 36px 16px;
+  }
+
+  /* Section content: full width with comfortable side padding */
+  .section {
+    padding: 28px 16px;
+    max-width: 100%;
+  }
+
+  /* Gallery: two columns on tablets */
+  #gallery .gallery {
+    gap: 16px;
+  }
+
+  #gallery .card {
+    width: calc(50% - 8px);
+    min-width: 200px;
+  }
+
+  /* Contact section: stack the WhatsApp button on its own line */
+  #contact p {
+    line-height: 2;
+  }
+
+  .WhatsAppOrderLink {
+    display: block;
+    margin: 8px 0 0 0;
+    text-align: center;
+  }
+}
+
+/* ---------- Small phones (≤ 600px) ---------- */
+@media (max-width: 600px) {
+
+  /* Header */
+  header {
+    padding: 20px 12px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  header p {
+    font-size: 15px;
+  }
+
+  /* Nav: smaller text, tighter spacing */
+  nav a {
+    font-size: 13px;
+    margin: 0 6px;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 28px 12px;
+  }
+
+  .hero h2 {
+    font-size: 20px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  /* Menu items: slightly smaller text */
+  .menu-item {
+    font-size: 14px;
+    padding: 8px 0;
+  }
+
+  /* Gallery: single column on small phones */
+  #gallery {
+    padding: 28px 12px;
+  }
+
+  #gallery .gallery {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #gallery .card {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  /* About / Contact sections */
+  .section p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* Footer */
+  footer {
+    padding: 12px;
+    font-size: 13px;
+  }
+}

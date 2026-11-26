@@ -1,57 +1,270 @@
-body{
+/* ============================================================
+   order.css – Styles for the Order page of S.S.Biryani
+   Palette: dark-red #8b0000 / amber #ff9800 / WhatsApp green #25D366
+   ============================================================ */
+
+/* ---------- Reset / Base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
     min-height: 100vh;
-    background: hsl(32, 100%, 90%);
+    font-family: 'Poppins', Arial, sans-serif;
+    /* Warm cream background matching main site */
+    background: hsl(32, 100%, 95%);
     color: #333;
-}
-.back-arrow{
-    text-decoration: none;
-    color: #8b0000;
-    padding: 10px;
-}
-.order-box{
     display: flex;
     flex-direction: column;
+}
+
+/* ---------- Back Arrow ---------- */
+.back-arrow {
+    display: inline-flex;
     align-items: center;
-    background: hsl(32, 100%, 95%);
-    padding: 20px;
-    margin: 40px;
-    gap: 15px;
-    border: 2px solid #8b0000;
-    border-radius: 8px;
-}
-#biryani, #qty {
-    width: 100%;
-    padding: 10px 12px;
-    margin: 10px 8px;
-    border: 2px solid #8b0000;
-    border-radius: 8px;
-    background: hsl(32, 100%, 100%);
-    font-size: 16px;
-    color: #333;
-    transition: border-color 0.3s, box-shadow 0.3s;
-    text-align: center;
-    &:focus{
-        border-color: #ff9800;
-        box-shadow: 0 0 6px rgba(255, 152, 0, 0.4);
-    }
-}
-#whatsapp {
-    margin-top: 15px;
-    padding: 12px 20px;
-    background: #25D366;
-    color: white;
+    gap: 4px;
     text-decoration: none;
-    font-weight: bold;
-    border-radius: 8px;
-    transition: background 0.3s, transform 0.2s;
-    &:hover{
-        background: #1ebe5d;
-        transform: scale(1.05);
-    }
+    color: #8b0000;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 14px 18px;
+    transition: color 0.25s, gap 0.25s;
 }
-.logo{
-    height:25vh;
-    width: 25vh;
-    background: red;
-    border-radius:50%;
+
+.back-arrow:hover {
+    color: #c0392b;
+    gap: 8px;
+}
+
+/* ---------- Page wrapper – centres the card ---------- */
+.page-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 10px 16px 48px;
+}
+
+/* ---------- Order Card ---------- */
+.order-card {
+    width: 100%;
+    max-width: 480px;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    /* Layered shadow for depth */
+    box-shadow:
+        0 4px 6px rgba(0, 0, 0, 0.07),
+        0 12px 32px rgba(139, 0, 0, 0.12);
+}
+
+/* ---------- Hero image at the top of the card ---------- */
+.card-hero {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Slight zoom-in on load for a lively feel */
+    transform: scale(1.04);
+    transition: transform 6s ease;
+}
+
+/* Very subtle zoom-out once the image is visible */
+.card-hero:hover .hero-img {
+    transform: scale(1.0);
+}
+
+/* Dark gradient overlay so text is always readable */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.1) 0%,
+        rgba(90, 0, 0, 0.72) 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px 24px;
+}
+
+.brand-name {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.brand-tagline {
+    color: hsl(32, 100%, 85%);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+/* ---------- Card body (form area) ---------- */
+.card-body {
+    padding: 28px 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.order-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #8b0000;
+}
+
+.order-subtitle {
+    font-size: 0.84rem;
+    color: #666;
+    line-height: 1.55;
+    margin-top: -12px; /* tighten gap after title */
+}
+
+/* ---------- Field groups (label + select) ---------- */
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #8b0000;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.label-icon {
+    font-size: 17px !important;
+    color: #8b0000;
+}
+
+/* Wrapper hides the native arrow and shows our icon */
+.select-wrapper {
+    position: relative;
+}
+
+.select-wrapper select {
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 12px 44px 12px 14px;
+    border: 2px solid #e8c8c8;
+    border-radius: 10px;
+    background: hsl(32, 100%, 99%);
+    font-family: inherit;
+    font-size: 15px;
+    color: #333;
+    cursor: pointer;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.select-wrapper select:focus {
+    outline: none;
+    border-color: #ff9800;
+    box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.18);
+}
+
+/* Custom caret icon */
+.select-caret {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8b0000;
+    pointer-events: none;
+    font-size: 20px !important;
+}
+
+/* ---------- WhatsApp CTA button ---------- */
+.whatsapp-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 4px;
+    padding: 14px 24px;
+    background: #25D366;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 12px;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+    transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+}
+
+.whatsapp-btn:hover {
+    background: #1aad54;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(37, 211, 102, 0.42);
+}
+
+.whatsapp-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 10px rgba(37, 211, 102, 0.3);
+}
+
+/* WhatsApp logo inside the button */
+.wa-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+/* ---------- Contact hint strip ---------- */
+.contact-hint {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: #888;
+    text-align: center;
+    padding-top: 4px;
+    border-top: 1px solid hsl(32, 50%, 92%);
+}
+
+.hint-icon {
+    font-size: 14px !important;
+    color: #8b0000;
+    vertical-align: middle;
+}
+
+/* ---------- Responsive tweaks ---------- */
+@media (max-width: 520px) {
+    .card-hero {
+        height: 185px;
+    }
+
+    .brand-name {
+        font-size: 1.6rem;
+    }
+
+    .card-body {
+        padding: 22px 18px 20px;
+    }
 }
